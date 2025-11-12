@@ -1,0 +1,1535 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Análisis de Caso Clínico: Paciente VIH con Blips Virológicos y Práctica de Chemsex</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        /* Custom theme inspired by HBR and consulting firms */
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #4a4a4a;
+            --accent: #d4a574;
+            --background: #fafafa;
+            --surface: #ffffff;
+            --text: #2d3748;
+            --text-light: #718096;
+            --border: #e2e8f0;
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background-color: var(--background);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: 'Crimson Text', serif;
+        }
+
+        .toc-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 2rem 1.5rem;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            font-style: italic;
+            color: var(--primary);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 400px;
+            background: linear-gradient(45deg, var(--accent), #e2c9a8);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .subsection-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin: 2rem 0 1rem 0;
+        }
+
+        .chart-container {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+        }
+
+        .citation {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            margin: 0 2px;
+            transition: all 0.2s;
+        }
+
+        .citation:hover {
+            background: #b8935f;
+            transform: translateY(-1px);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fef7f0 0%, #fdf2e9 100%);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .toc-link {
+            display: block;
+            padding: 0.5rem 0;
+            color: var(--text-light);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .toc-link:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .toc-link.active {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .pull-quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--accent);
+            text-align: center;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-top: 2px solid var(--border);
+            border-bottom: 2px solid var(--border);
+        }
+
+        /* Mermaid Chart Styling */
+        .mermaid-container {
+            display: flex;
+            justify-content: center;
+            min-height: 300px;
+            max-height: 800px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mermaid-container .mermaid {
+            width: 100%;
+            max-width: 100%;
+            height: 100%;
+            cursor: grab;
+            transition: transform 0.3s ease;
+            transform-origin: center center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            touch-action: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .mermaid-container .mermaid svg {
+            max-width: 100%;
+            height: 100%;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .mermaid-container .mermaid:active {
+            cursor: grabbing;
+        }
+
+        .mermaid-container.zoomed .mermaid {
+            height: 100%;
+            width: 100%;
+            cursor: grab;
+        }
+
+        .mermaid-controls {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .mermaid-control-btn {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #374151;
+            font-size: 14px;
+            min-width: 36px;
+            height: 36px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mermaid-control-btn:hover {
+            background: #f8fafc;
+            border-color: #3b82f6;
+            color: #3b82f6;
+            transform: translateY(-1px);
+        }
+
+        .mermaid-control-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Mermaid theme customization for better contrast and multiple node colors */
+        .mermaid .node rect,
+        .mermaid .node circle,
+        .mermaid .node ellipse,
+        .mermaid .node polygon {
+            fill: var(--surface) !important;
+            stroke: var(--accent) !important;
+            stroke-width: 2px !important;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+        }
+
+        /* Different colors for different node types with high contrast */
+        .mermaid .node.default rect,
+        .mermaid .node.default circle,
+        .mermaid .node.default ellipse,
+        .mermaid .node.default polygon {
+            fill: #f8fafc !important;
+            stroke: #64748b !important;
+        }
+
+        .mermaid .node.primary rect,
+        .mermaid .node.primary circle,
+        .mermaid .node.primary ellipse,
+        .mermaid .node.primary polygon {
+            fill: #dbeafe !important;
+            stroke: #1d4ed8 !important;
+        }
+
+        .mermaid .node.secondary rect,
+        .mermaid .node.secondary circle,
+        .mermaid .node.secondary ellipse,
+        .mermaid .node.secondary polygon {
+            fill: #fef3c7 !important;
+            stroke: #d97706 !important;
+        }
+
+        .mermaid .node.success rect,
+        .mermaid .node.success circle,
+        .mermaid .node.success ellipse,
+        .mermaid .node.success polygon {
+            fill: #dcfce7 !important;
+            stroke: #16a34a !important;
+        }
+
+        .mermaid .node.warning rect,
+        .mermaid .node.warning circle,
+        .mermaid .node.warning ellipse,
+        .mermaid .node.warning polygon {
+            fill: #fef2f2 !important;
+            stroke: #dc2626 !important;
+        }
+
+        .mermaid .node .label {
+            color: var(--text) !important;
+            font-family: 'Inter', sans-serif !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+            line-height: 1.3;
+        }
+
+        .mermaid .edgePath .path {
+            stroke: var(--text-light) !important;
+            stroke-width: 2px !important;
+            filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.1));
+        }
+
+        .mermaid .edgeLabel {
+            background-color: var(--surface) !important;
+            color: var(--text) !important;
+            font-family: 'Inter', sans-serif !important;
+            font-size: 12px !important;
+            font-weight: 500 !important;
+            padding: 4px 8px !important;
+            border-radius: 4px !important;
+            border: 1px solid var(--border) !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        /* Decision nodes (diamond shapes) */
+        .mermaid .node polygon {
+            fill: #fef3c7 !important;
+            stroke: #d97706 !important;
+            stroke-width: 2px !important;
+        }
+
+        /* Timeline specific styling */
+        .mermaid .section0, .mermaid .section1, .mermaid .section2, .mermaid .section3 {
+            fill: var(--surface) !important;
+        }
+
+        .mermaid .cScale0 {
+            fill: #f8fafc !important;
+        }
+
+        .mermaid .cScale1 {
+            fill: #dbeafe !important;
+        }
+
+        .mermaid .cScale2 {
+            fill: #fef3c7 !important;
+        }
+
+        .mermaid .cScale3 {
+            fill: #dcfce7 !important;
+        }
+
+@media (max-width: 1024px) {
+    .toc-fixed {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+    
+    .toc-fixed.open {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+    
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .mermaid-control-btn:not(.reset-zoom) {
+        display: none;
+    }
+    .mermaid-controls {
+        top: auto;
+        bottom: 15px;
+        right: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    .hero-visual {
+        height: 300px;
+    }
+    .hero-grid {
+        min-height: auto;
+        gap: 1.5rem;
+        padding: 1rem 0;
+    }
+
+    .px-8 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .mermaid-container {
+        padding: 15px;
+    }
+}
+
+    /* New media query for screens up to 480px */
+    @media (max-width: 480px) {
+        .hero-title {
+            font-size: 2rem;
+        }
+        .hero-subtitle {
+            font-size: 1rem;
+        }
+        .hero-visual {
+            height: 250px;
+        }
+    }
+    </style>
+  <base target="_blank">
+</head>
+
+  <body>
+    <!-- Table of Contents - Fixed Left Sidebar -->
+    <nav class="toc-fixed">
+      <div class="mb-8">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Índice de Contenidos</h3>
+        <div class="space-y-2">
+          <a href="#executive-summary" class="toc-link">Resumen Ejecutivo</a>
+          <a href="#causas-blips" class="toc-link">1. Causas de los Blips</a>
+          <a href="#adherencia" class="toc-link ml-4">1.1 Adherencia Subóptima</a>
+          <a href="#chemsex" class="toc-link ml-4">1.2 Prácticas de Chemsex</a>
+          <a href="#otras-causas" class="toc-link ml-4">1.3 Otras Causas</a>
+          <a href="#tratamiento" class="toc-link">2. Evaluación de Tratamiento</a>
+          <a href="#esperar-resultados" class="toc-link ml-4">2.1 Esperar Resultados</a>
+          <a href="#criterios-cambio" class="toc-link ml-4">2.2 Criterios para Cambio</a>
+          <a href="#opciones-alternativas" class="toc-link ml-4">2.3 Opciones Alternativas</a>
+          <a href="#estrategia" class="toc-link">3. Estrategia Farmacéutica</a>
+          <a href="#evaluacion-inicial" class="toc-link ml-4">3.1 Evaluación Inicial</a>
+          <a href="#plan-adherencia" class="toc-link ml-4">3.2 Plan de Adherencia</a>
+          <a href="#seguimiento" class="toc-link ml-4">3.3 Seguimiento</a>
+          <a href="#conclusiones" class="toc-link">4. Conclusiones</a>
+        </div>
+      </div>
+
+      <div class="border-t pt-4">
+        <p class="text-xs text-gray-500">Análisis clínico basado en evidencia científica</p>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container mx-auto px-8 py-16">
+          <div class="hero-grid">
+            <div>
+              <h1 class="hero-title serif">
+                Análisis de Caso Clínico: Paciente VIH con Blips Virológicos y Práctica de Chemsex
+              </h1>
+              <p class="hero-subtitle">
+                Una evaluación integral sobre las causas subyacentes, estrategias terapéuticas y abordajes farmacéuticos para optimizar el control virológico
+              </p>
+            </div>
+            <div class="hero-visual">
+              <img src="https://kimi-web-img.moonshot.cn/img/cdn.hiv.uw.edu/dba877a064f1931c1c2a84ba7871e3037e347fd9.jpg" alt="Abstract representation of HIV viral particles and medication adherence concept" class="w-full h-full object-cover opacity-80" size="medium" aspect="wide" style="photo" query="HIV virus medication adherence concept" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executive Summary -->
+      <section id="executive-summary" class="bg-white">
+        <div class="container mx-auto px-8 py-16">
+          <h2 class="section-title serif">Resumen Ejecutivo</h2>
+
+          <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <div class="highlight-box">
+              <h3 class="font-semibold text-lg mb-4 text-gray-800">Situación Clínica</h3>
+              <p class="text-gray-700">
+                Paciente de 46 años con VIH, práctica habitual de chemsex, tratamiento actual con Dovato y adherencia medida del 87%. Presenta blips virológicos de 77 y 125 copias/mL en controles consecutivos.
+              </p>
+            </div>
+
+            <div class="highlight-box">
+              <h3 class="font-semibold text-lg mb-4 text-gray-800">Recomendación Principal</h3>
+              <p class="text-gray-700">
+                <strong>No realizar cambio de tratamiento inmediato</strong>. La causa más probable es la adherencia subóptima exacerbada por prácticas de chemsex. Se recomienda esperar resultados de resistencia e implementar estrategia integral de adherencia.
+              </p>
+            </div>
+          </div>
+
+          <div class="pull-quote serif">
+            &#34;La adherencia del 87%, aunque parece alta, se encuentra por debajo del umbral óptimo para prevenir la replicación viral en un régimen sin potenciador como Dovato.&#34;
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Causas de los Blips -->
+      <section id="causas-blips" class="bg-gray-50">
+        <div class="container mx-auto px-8 py-16">
+          <h2 class="section-title serif">1. Motivo Más Probable de los Blips Virológicos</h2>
+
+          <p class="text-lg mb-8 text-gray-700">
+            El análisis del caso presentado sugiere que el motivo más probable de los blips virológicos detectados es una <strong>adherencia subóptima al tratamiento antirretroviral</strong>, exacerbada por las prácticas de chemsex. La combinación de una adherencia medida del 87% y el contexto de uso de drogas recreativas apunta hacia una relación causal directa.
+            <a href="https://bmcinfectdis.biomedcentral.com/articles/10.1186/s12879-016-1628-6" class="citation" target="_blank">254</a>
+            <a href="https://imaginamas.org/4-aspectos-del-vih-que-nadie-acaba-de-aclararte/" class="citation" target="_blank">265</a>
+          </p>
+
+          <!-- Subsection 1.1: Adherencia Subóptima -->
+          <div id="adherencia" class="mb-16">
+            <h3 class="subsection-title serif">1.1. Adherencia Subóptima como Factor Principal</h3>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+              <div>
+                <h4 class="font-semibold text-xl mb-4">Evaluación de la Adherencia del 87%</h4>
+                <p class="text-gray-700 mb-4">
+                  La adherencia del 87%, medida mediante una combinación del cuestionario SMAQ y la tasa de posesión de medicación (MPR), representa un punto de atención crítico. Aunque este porcentaje indica que el paciente toma aproximadamente 9 de cada 10 dosis, en el contexto del VIH, donde se busca una supresión viral sostenida al 100%, cualquier desviación del cumplimiento estricto puede tener consecuencias.
+                </p>
+                <p class="text-gray-700">
+                  Los estudios han demostrado que una adherencia subóptima es un factor de riesgo bien establecido para la aparición de blips y para el desarrollo de fracaso virológico.
+                  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4802903/" class="citation" target="_blank">255</a>
+                </p>
+              </div>
+
+              <div>
+                <h4 class="font-semibold text-xl mb-4">Comparación con Umbrales de Adherencia</h4>
+                <p class="text-gray-700 mb-4">
+                  Históricamente, se ha considerado que una adherencia del 95% o superior es necesaria para garantizar el éxito de los regímenes antirretrovirales. Aunque los tratamientos modernos son más &#34;perdonadores&#34;, no son completamente inmunes a los efectos de una adherencia subóptima.
+                </p>
+                <p class="text-gray-700">
+                  Un estudio en pacientes que cambiaron a biterapia mostró que la adherencia mejoró de 86,79% a 96,27% después del cambio.
+                  <a href="https://seq.es/wp-content/uploads/2015/02/seq_0214-3429_29_1_yunquera26jan2016.pdf" class="citation" target="_blank">271</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200 mb-8">
+              <h4 class="font-semibold text-lg mb-4">Impacto de la Adherencia en Regímenes no Potenciados</h4>
+              <p class="text-gray-700">
+                Dovato es un régimen de dos fármacos sin potenciador farmacocinético. A diferencia de regímenes con ritonavir o cobicistat, su eficacia depende en mayor medida de una adherencia estricta. Los regímenes no potenciados tienen una &#34;clemencia&#34; menor, siendo menos tolerantes a las omisiones de dosis.
+              </p>
+            </div>
+          </div>
+
+          <!-- Subsection 1.2: Prácticas de Chemsex -->
+          <div id="chemsex" class="mb-16">
+            <h3 class="subsection-title serif">1.2. Influencia de las Prácticas de Chemsex</h3>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+              <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
+                <div class="flex items-center mb-4">
+                  <i class="fas fa-clock text-2xl text-amber-600 mr-3"></i>
+                  <h4 class="font-semibold">Disrupción de Rutina</h4>
+                </div>
+                <p class="text-gray-700">
+                  Las sesiones de chemsex alteran los patrones de sueño y alimentación, dificultando la toma regular de medicación.
+                  <a href="http://www.enfermedadesemergentes.com/articulos/a42/ENF2016-15-02_revision-coll.pdf" class="citation" target="_blank">275</a>
+                </p>
+              </div>
+
+              <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
+                <div class="flex items-center mb-4">
+                  <i class="fas fa-brain text-2xl text-blue-600 mr-3"></i>
+                  <h4 class="font-semibold">Impacto Cognitivo</h4>
+                </div>
+                <p class="text-gray-700">
+                  Estimulantes como mefedrona y cocaína afectan la memoria de trabajo y la atención, dificultando el recuerdo de tareas cotidianas.
+                </p>
+              </div>
+
+              <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
+                <div class="flex items-center mb-4">
+                  <i class="fas fa-calendar-week text-2xl text-green-600 mr-3"></i>
+                  <h4 class="font-semibold">Patrón Fin de Semana</h4>
+                </div>
+                <p class="text-gray-700">
+                  Las sesiones de chemsex suelen concentrarse en fines de semana, creando patrones de adherencia irregular que los métodos de medición promedio no detectan.
+                </p>
+              </div>
+            </div>
+
+            <div class="highlight-box">
+              <h4 class="font-semibold text-lg mb-3">Datos Relevantes de Estudios</h4>
+              <ul class="space-y-2 text-gray-700">
+                <li>• Estudio en Hospital Clínic de Barcelona: 14% de participantes en chemsex tenía carga viral detectable, más del doble que la cohorte general.
+                  <a href="https://link.springer.com/article/10.1007/s40121-025-01201-7" class="citation" target="_blank">262</a>
+                </li>
+                <li>• Estudio en Brighton, Reino Unido: 4% de asistentes a clínica de VIH practicaba chemsex, con alta prevalencia de TAR pero necesidad de considerar el uso de drogas en decisiones terapéuticas.
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/35048490/" class="citation" target="_blank">260</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Subsection 1.3: Otras Causas -->
+          <div id="otras-causas" class="mb-16">
+            <h3 class="subsection-title serif">1.3. Evaluación de Otras Causas Potenciales</h3>
+
+            <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
+              <h4 class="font-semibold text-lg mb-4">Baja Probabilidad de Interacciones Farmacocinéticas</h4>
+
+              <div class="overflow-x-auto">
+                <table class="w-full border-collapse border border-gray-300">
+                  <thead>
+                    <tr class="bg-gray-50">
+                      <th class="border border-gray-300 px-4 py-3 text-left font-semibold">Sustancia de Chemsex</th>
+                      <th class="border border-gray-300 px-4 py-3 text-left font-semibold">Vía Metabólica Principal</th>
+                      <th class="border border-gray-300 px-4 py-3 text-left font-semibold">Interacción con Dolutegravir</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="border border-gray-300 px-4 py-3">Mefedrona</td>
+                      <td class="border border-gray-300 px-4 py-3">CYP2D6</td>
+                      <td class="border border-gray-300 px-4 py-3">No se espera interacción significativa</td>
+                    </tr>
+                    <tr class="bg-gray-50">
+                      <td class="border border-gray-300 px-4 py-3">Cocaína</td>
+                      <td class="border border-gray-300 px-4 py-3">Esterasas (CYP3A4 menor)</td>
+                      <td class="border border-gray-300 px-4 py-3">No se espera interacción significativa</td>
+                    </tr>
+                    <tr>
+                      <td class="border border-gray-300 px-4 py-3">Sildenafilo</td>
+                      <td class="border border-gray-300 px-4 py-3">CYP3A4</td>
+                      <td class="border border-gray-300 px-4 py-3">No requiere ajuste de dosis</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="text-gray-700 mt-4">
+                Aunque no se esperan interacciones farmacocinéticas directas, el uso de drogas puede afectar indirectamente la farmacocinética al alterar patrones de alimentación, hidratación y sueño.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Evaluación de Tratamiento -->
+      <section id="tratamiento" class="bg-white">
+        <div class="container mx-auto px-8 py-16">
+          <h2 class="section-title serif">2. Evaluación de la Conveniencia de un Cambio de Tratamiento</h2>
+
+          <p class="text-lg mb-8 text-gray-700">
+            La decisión de cambiar el régimen antirretroviral en un paciente con blips virológicos debe ser cuidadosamente evaluada. La principal limitante es la ausencia de resultados del test de resistencia. Cambiar de tratamiento de forma empírica puede ser innecesario e incluso contraproductivo.
+          </p>
+
+          <!-- Subsection 2.1: Esperar Resultados -->
+          <div id="esperar-resultados" class="mb-16">
+            <h3 class="subsection-title serif">2.1. Recomendación General: Esperar Resultados del Test de Resistencia</h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="bg-red-50 border-l-4 border-red-400 p-6 rounded-r-lg">
+                <h4 class="font-semibold text-red-800 mb-3">
+                  <i class="fas fa-exclamation-triangle mr-2"></i>
+                  Riesgo de Cambio Empírico
+                </h4>
+                <ul class="text-red-700 space-y-2">
+                  <li>• Exposición a nuevos efectos secundarios</li>
+                  <li>• Aumento en la carga de píldoras</li>
+                  <li>• Riesgo de nuevas interacciones farmacológicas</li>
+                  <li>• Posible fracaso si el problema es adherencia</li>
+                </ul>
+              </div>
+
+              <div class="bg-green-50 border-l-4 border-green-400 p-6 rounded-r-lg">
+                <h4 class="font-semibold text-green-800 mb-3">
+                  <i class="fas fa-check-circle mr-2"></i>
+                  Beneficios de Esperar
+                </h4>
+                <ul class="text-green-700 space-y-2">
+                  <li>• Decisión basada en evidencia objetiva</li>
+                  <li>• Evita cambios innecesarios</li>
+                  <li>• Permite enfocar en adherencia</li>
+                  <li>• Reduce riesgo de resistencias futuras</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-8 p-6 bg-gray-50 rounded-lg">
+              <h4 class="font-semibold text-lg mb-3">Ausencia de Datos de Resistencia como Principal Limitante</h4>
+              <p class="text-gray-700">
+                El test de resistencia es crucial para descartar mutaciones preexistentes o emergentes. Si resulta negativo, confirmaría que los blips son debidos a fluctuaciones en la adherencia y no a fallo del régimen por resistencia, fortaleciendo la decisión de mantener Dovato.
+              </p>
+            </div>
+          </div>
+
+          <!-- Subsection 2.2: Criterios para Cambio -->
+          <div id="criterios-cambio" class="mb-16">
+            <h3 class="subsection-title serif">2.2. Criterios para Considerar un Cambio de Régimen</h3>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="bg-white border-2 border-blue-200 rounded-lg p-6">
+                <div class="text-center mb-4">
+                  <i class="fas fa-dna text-4xl text-blue-600"></i>
+                </div>
+                <h4 class="font-semibold text-center mb-3">Aparición de Mutaciones de Resistencia</h4>
+                <p class="text-gray-700 text-sm">
+                  Hallazgo de mutaciones que confieren resistencia a dolutegravir o lamivudina invalidaría la eficacia del régimen actual.
+                </p>
+              </div>
+
+              <div class="bg-white border-2 border-orange-200 rounded-lg p-6">
+                <div class="text-center mb-4">
+                  <i class="fas fa-chart-line text-4xl text-orange-600"></i>
+                </div>
+                <h4 class="font-semibold text-center mb-3">Persistencia de Viremia</h4>
+                <p class="text-gray-700 text-sm">
+                  Blips recurrentes o viremia persistente a pesar de intervenciones intensivas para mejorar la adherencia.
+                </p>
+              </div>
+
+              <div class="bg-white border-2 border-red-200 rounded-lg p-6">
+                <div class="text-center mb-4">
+                  <i class="fas fa-user-times text-4xl text-red-600"></i>
+                </div>
+                <h4 class="font-semibold text-center mb-3">Fracaso en Mejora de Adherencia</h4>
+                <p class="text-gray-700 text-sm">
+                  Adherencia persistentemente baja a pesar de intervenciones farmacéuticas y psicosociales intensivas.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subsection 2.3: Opciones Alternativas -->
+          <div id="opciones-alternativas" class="mb-16">
+            <h3 class="subsection-title serif">2.3. Opciones de Tratamiento Alternativo</h3>
+
+            <div class="space-y-8">
+              <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-6">
+                <h4 class="font-semibold text-lg mb-4 text-indigo-800">
+                  <i class="fas fa-shield-alt mr-2"></i>
+                  Regímenes con Mayor &#34;Clemencia&#34; (Forgiveness)
+                </h4>
+                <p class="text-gray-700 mb-4">
+                  Un estudio comparativo mostró que el régimen de <strong>bictegravir/emtricitabina/tenofovir alafenamida (BIC/FTC/TAF)</strong> puede ser más &#34;clemente&#34; o resistente a omisiones de dosis que Dovato.
+                  <a href="https://www.natap.org/2020/GLASGOW/GLASGOW_16.htm" class="citation" target="_blank">129</a>
+                </p>
+                <div class="bg-white rounded p-4">
+                  <p class="text-sm text-gray-600">
+                    <strong>Resultado clave:</strong> Con BIC/FTC/TAF, la respuesta virológica no dependía significativamente del nivel de adherencia, a diferencia de los regímenes de dolutegravir.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-6">
+                <h4 class="font-semibold text-lg mb-4 text-emerald-800">
+                  <i class="fas fa-syringe mr-2"></i>
+                  Terapias de Acción Prolongada (Long-Acting Injectables)
+                </h4>
+                <p class="text-gray-700 mb-4">
+                  La combinación de <strong>cabotegravir y rilpivirina</strong> representa una opción revolucionaria para pacientes con problemas de adherencia, eliminando la necesidad de toma diaria.
+                </p>
+                <div class="bg-white rounded p-4">
+                  <p class="text-sm text-gray-600">
+                    <strong>Requisitos:</strong> Supresión virológica estable antes del inicio y compromiso con visitas regulares para inyecciones mensuales o bimensuales.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Estrategia Farmacéutica -->
+      <section id="estrategia" class="bg-gray-50">
+        <div class="container mx-auto px-8 py-16">
+          <h2 class="section-title serif">3. Estrategia de Atención Farmacéutica desde la Consulta Externa</h2>
+
+          <p class="text-lg mb-8 text-gray-700">
+            La intervención farmacéutica en un caso complejo como este requiere un enfoque integral, individualizado y coordinado con el resto del equipo asistencial. El objetivo es mejorar el control virológico a través del incremento de la adherencia al TAR y abordar las consecuencias del consumo de drogas asociadas al chemsex.
+            <a href="https://gesida-seimc.org/herramientas/assets/files/Recomendaciones_de_atencion_para_un_paciente_lila.pdf" class="citation" target="_blank">340</a>
+            <a href="https://www.revistafarmaciahospitalaria.es/es-recomendaciones-gesida-sefh-pns-mejorar-adherencia-al-articulo-13005197" class="citation" target="_blank">358</a>
+          </p>
+
+          <!-- Flowchart for Pharmaceutical Strategy -->
+          <div class="chart-container">
+            <h3 class="text-xl font-semibold mb-6 text-center">Estrategia Farmacéutica Integral</h3>
+            <div class="mermaid-container">
+              <div class="mermaid-controls">
+                <button class="mermaid-control-btn zoom-in" title="放大">
+                  <i class="fas fa-search-plus"></i>
+                </button>
+                <button class="mermaid-control-btn zoom-out" title="缩小">
+                  <i class="fas fa-search-minus"></i>
+                </button>
+                <button class="mermaid-control-btn reset-zoom" title="重置">
+                  <i class="fas fa-expand-arrows-alt"></i>
+                </button>
+                <button class="mermaid-control-btn fullscreen" title="全屏查看">
+                  <i class="fas fa-expand"></i>
+                </button>
+              </div>
+              <div class="mermaid" id="pharmacy-flowchart">
+                flowchart TD
+                A[&#34;Evaluación Farmacéutica Inicial&#34;] --&gt; B[&#34;Revisión de Farmacoterapia&#34;]
+                A --&gt; C[&#34;Identificación de Interacciones&#34;]
+                A --&gt; D[&#34;Análisis de Barreras&#34;]
+
+                B --&gt; E[&#34;Desarrollo de Plan de Adherencia&#34;]
+                C --&gt; E
+                D --&gt; E
+
+                E --&gt; F[&#34;Entrevista Motivacional&#34;]
+                E --&gt; G[&#34;Educación sobre Blips&#34;]
+                E --&gt; H[&#34;Estrategias Prácticas&#34;]
+
+                F --&gt; I[&#34;Seguimiento y Coordinación&#34;]
+                G --&gt; I
+                H --&gt; I
+
+                I --&gt; J[&#34;Monitoreo de Carga Viral&#34;]
+                I --&gt; K[&#34;Colaboración con Médico&#34;]
+                I --&gt; L[&#34;Derivación Psicosocial&#34;]
+
+                J --&gt; M{&#34;Resultados Satisfactorios?&#34;}
+                K --&gt; M
+                L --&gt; M
+
+                M --&gt;|Sí| N[&#34;Mantenimiento y Prevención&#34;]
+                M --&gt;|No| O[&#34;Reevaluación Estratégica&#34;]
+
+                O --&gt; P[&#34;Considerar Cambio de Régimen&#34;]
+                O --&gt; Q[&#34;Intensificar Intervenciones&#34;]
+
+                style A fill:#e1f5fe
+                style E fill:#f3e5f5
+                style I fill:#e8f5e8
+                style M fill:#fff3e0
+              </div>
+            </div>
+          </div>
+
+          <!-- Subsection 3.1: Evaluación Inicial -->
+          <div id="evaluacion-inicial" class="mb-16">
+            <h3 class="subsection-title serif">3.1. Intervención Inicial y Evaluación Farmacéutica</h3>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+              <div class="space-y-6">
+                <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
+                  <h4 class="font-semibold text-lg mb-4 flex items-center">
+                    <i class="fas fa-pills text-blue-600 mr-3"></i>
+                    Revisión Completa de Farmacoterapia
+                  </h4>
+                  <p class="text-gray-700 mb-3">
+                    Revisión integral de todos los medicamentos: Dovato, bisoprolol 5 mg/día, minoxidil 5 mg/dutasterida 0,5 mg.
+                  </p>
+                  <ul class="text-sm text-gray-600 space-y-1">
+                    <li>• Verificar indicaciones y dosificaciones</li>
+                    <li>• Detectar posibles duplicidades</li>
+                    <li>• Identificar oportunidades de simplificación</li>
+                  </ul>
+                </div>
+
+                <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
+                  <h4 class="font-semibold text-lg mb-4 flex items-center">
+                    <i class="fas fa-exclamation-triangle text-orange-600 mr-3"></i>
+                    Identificación de Interacciones
+                  </h4>
+                  <p class="text-gray-700">
+                    Evaluación de interacciones farmacocinéticas y farmacodinámicas entre TAR, medicación concomitante y sustancias de chemsex.
+                    <a href="https://scielo.isciii.es/pdf/fh/v44n4/2171-8695-fh-44-04-163.pdf" class="citation" target="_blank">339</a>
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
+                <h4 class="font-semibold text-lg mb-4 flex items-center">
+                  <i class="fas fa-user-md text-green-600 mr-3"></i>
+                  Análisis de Barreras a la Adherencia
+                </h4>
+                <p class="text-gray-700 mb-4">
+                  Exploración empática y sin juicios sobre cómo las prácticas de chemsex afectan la toma diaria de Dovato.
+                  <a href="https://scielo.isciii.es/scielo.php?pid=S1130-63432020000400008&amp;script=sci_arttext&amp;tlng=es" class="citation" target="_blank">251</a>
+                  <a href="https://www.sanidad.gob.es/ciudadanos/enfLesiones/enfTransmisibles/sida/publicaciones/profSanitarios/docAdherencia_actualizacionFeb20.pdf" class="citation" target="_blank">252</a>
+                </p>
+
+                <div class="bg-gray-50 rounded p-4">
+                  <h5 class="font-medium mb-2">Factores a investigar:</h5>
+                  <ul class="text-sm text-gray-600 space-y-1">
+                    <li>• Olvidos durante fines de semana</li>
+                    <li>• Impacto del estado post-chemsex</li>
+                    <li>• Barreras psicológicas (estigma, depresión)</li>
+                    <li>• Factores sociales y laborales</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subsection 3.2: Plan de Adherencia -->
+          <div id="plan-adherencia" class="mb-16">
+            <h3 class="subsection-title serif">3.2. Desarrollo de un Plan de Adherencia Personalizado</h3>
+
+            <div class="pull-quote serif">
+              &#34;El éxito del plan depende de la calidad de la comunicación y la relación terapéutica establecida entre el farmacéutico y el paciente.&#34;
+            </div>
+
+            <div class="space-y-8">
+              <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg p-6">
+                  <h4 class="font-semibold text-lg mb-4 text-purple-800">
+                    <i class="fas fa-comments mr-2"></i>
+                    Entrevista Motivacional y Enfoque No Judicante
+                  </h4>
+                  <p class="text-gray-700 mb-4">
+                    Técnica esencial para abordar la adherencia en pacientes con VIH y comportamientos de riesgo como el chemsex.
+                    <a href="https://www.dovepress.com/clinical-impact-of-the-capacity-motivation-opportunity-pharmacist-led--peer-reviewed-fulltext-article-JMDH" class="citation" target="_blank">333</a>
+                  </p>
+                  <div class="space-y-2 text-sm">
+                    <p class="text-gray-600">• Actitud empática y respetuosa</p>
+                    <p class="text-gray-600">• Espacio seguro para compartir experiencias</p>
+                    <p class="text-gray-600">• Preguntas abiertas y escucha activa</p>
+                  </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-lg p-6">
+                  <h4 class="font-semibold text-lg mb-4 text-blue-800">
+                    <i class="fas fa-graduation-cap mr-2"></i>
+                    Educación sobre Impacto de Blips y Adherencia
+                  </h4>
+                  <p class="text-gray-700 mb-4">
+                    El paciente debe comprender claramente qué son los blips, su significado clínico y relación con la adherencia.
+                    <a href="https://www.s22learning.com/wp-content/uploads/2024/05/MODULO_13.1._Procesos_infecto-contagiosos_VIH-SIDA._Hepatitis.pdf" class="citation" target="_blank">330</a>
+                    <a href="https://infectologia.info/abstracts/impacto-de-blips-en-pacientes-vih/" class="citation" target="_blank">336</a>
+                  </p>
+                  <div class="space-y-2 text-sm">
+                    <p class="text-gray-600">• Significado de blips repetidos</p>
+                    <p class="text-gray-600">• Relación con resistencias</p>
+                    <p class="text-gray-600">• Impacto en transmisión del VIH</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-lg p-8 shadow-sm border border-gray-200">
+                <h4 class="font-semibold text-xl mb-6 text-center">Estrategias Prácticas para Integrar la Toma de Dovato</h4>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <i class="fas fa-bell text-2xl text-blue-600"></i>
+                    </div>
+                    <h5 class="font-semibold mb-2">Recordatorios</h5>
+                    <p class="text-sm text-gray-600">Alarmas móvil, apps específicas, mensajes automatizados
+                      <a href="https://www.revistafarmaciahospitalaria.es/es-download-pdf-S1130634323003653" class="citation" target="_blank">341</a>
+                      <a href="https://www.cdc.gov/cardiovascular-resources/php/medication-adherence/index.html" class="citation" target="_blank">351</a>
+                    </p>
+                  </div>
+
+                  <div class="text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <i class="fas fa-calendar-week text-2xl text-green-600"></i>
+                    </div>
+                    <h5 class="font-semibold mb-2">Dosificadores Semanales</h5>
+                    <p class="text-sm text-gray-600">Organización visual de medicación, facilita seguimiento</p>
+                  </div>
+
+                  <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <i class="fas fa-link text-2xl text-purple-600"></i>
+                    </div>
+                    <h5 class="font-semibold mb-2">Sincronización</h5>
+                    <p class="text-sm text-gray-600">Vincular con actividades diarias invariables (desayuno, cepillado)</p>
+                  </div>
+
+                  <div class="text-center">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <i class="fas fa-shield-alt text-2xl text-orange-600"></i>
+                    </div>
+                    <h5 class="font-semibold mb-2">Planificación Riesgo</h5>
+                    <p class="text-sm text-gray-600">Estrategias específicas para días de chemsex, dosis extra en estuche</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subsection 3.3: Seguimiento -->
+          <div id="seguimiento" class="mb-16">
+            <h3 class="subsection-title serif">3.3. Seguimiento y Coordinación Multidisciplinar</h3>
+
+            <div class="bg-white rounded-lg p-8 shadow-sm border border-gray-200 mb-8">
+              <h4 class="font-semibold text-xl mb-6 text-center">Modelo de Atención Integral Coordinada</h4>
+
+              <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                  <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-microscope text-3xl text-blue-600"></i>
+                  </div>
+                  <h5 class="font-semibold mb-3">Seguimiento Estrecho</h5>
+                  <p class="text-gray-700 text-sm mb-4">
+                    Monitoreo frecuente de carga viral (cada 1-2 meses) para evaluar eficacia de intervenciones.
+                    <a href="https://www.s22learning.com/wp-content/uploads/2024/05/MODULO_13.1._Procesos_infecto-contagiosos_VIH-SIDA._Hepatitis.pdf" class="citation" target="_blank">330</a>
+                  </p>
+                  <ul class="text-xs text-gray-600 space-y-1">
+                    <li>• Controles más frecuentes</li>
+                    <li>• Ajuste dinámico del plan</li>
+                    <li>• Detección precoz de fracaso</li>
+                  </ul>
+                </div>
+
+                <div class="text-center">
+                  <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-user-md text-3xl text-green-600"></i>
+                  </div>
+                  <h5 class="font-semibold mb-3">Colaboración Médica</h5>
+                  <p class="text-gray-700 text-sm mb-4">
+                    Comunicación constante con médico de enfermedades infecciosas para decisiones terapéuticas conjuntas.
+                    <a href="https://gesida-seimc.org/herramientas/assets/files/Recomendaciones_de_atencion_para_un_paciente_lila.pdf" class="citation" target="_blank">340</a>
+                  </p>
+                  <ul class="text-xs text-gray-600 space-y-1">
+                    <li>• Informes de adherencia</li>
+                    <li>• Hallazgos de barreras</li>
+                    <li>• Mensaje coherente al paciente</li>
+                  </ul>
+                </div>
+
+                <div class="text-center">
+                  <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-hands-helping text-3xl text-purple-600"></i>
+                  </div>
+                  <h5 class="font-semibold mb-3">Apoyo Psicosocial</h5>
+                  <p class="text-gray-700 text-sm mb-4">
+                    Derivación a servicios especializados en adicciones y reducción de daños.
+                    <a href="https://gesida-seimc.org/wp-content/uploads/2022/02/manejo-compartido-del-paciente-con-infeccion-por-vih.pdf" class="citation" target="_blank">331</a>
+                  </p>
+                  <ul class="text-xs text-gray-600 space-y-1">
+                    <li>• Psicólogos especializados</li>
+                    <li>• Servicios de adicciones</li>
+                    <li>• Consultas monográficas</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="highlight-box">
+              <h4 class="font-semibold text-lg mb-3">Modelo de Atención en Hospital Virgen del Rocío</h4>
+              <p class="text-gray-700 mb-4">
+                Consultas monográficas de salud sexual donde participan de forma coordinada especialistas en enfermedades infecciosas, salud mental y farmacia hospitalaria para atender específicamente a usuarios de chemsex.
+                <a href="https://hospitaluvrocio.es/pildoras/especialistas-del-virgen-del-rocio-alertan-del-riesgo-del-chemsex-en-la-propagacion-del-vih-y-otras-its/" class="citation" target="_blank">357</a>
+              </p>
+              <p class="text-gray-700">
+                El farmacéutico actúa como puente de entrada a estos recursos, facilitando la derivación y asegurando un apoyo integral que aborda tanto la adherencia al TAR como las causas subyacentes del consumo de drogas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Conclusiones -->
+      <section id="conclusiones" class="bg-white">
+        <div class="container mx-auto px-8 py-16">
+          <h2 class="section-title serif">4. Conclusiones y Recomendaciones Clave</h2>
+
+          <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <div class="space-y-6">
+              <div class="bg-blue-50 border-l-4 border-blue-400 p-6 rounded-r-lg">
+                <h3 class="font-semibold text-blue-800 mb-3">
+                  <i class="fas fa-search mr-2"></i>
+                  Diagnóstico Principal
+                </h3>
+                <p class="text-blue-700">
+                  La adherencia subóptima del 87%, exacerbada por prácticas de chemsex, es la causa más probable de los blips virológicos. Los repuntes de 77 y 125 copias/mL son directamente atribuibles a fluctuaciones en los niveles plasmáticos del fármaco.
+                </p>
+              </div>
+
+              <div class="bg-green-50 border-l-4 border-green-400 p-6 rounded-r-lg">
+                <h3 class="font-semibold text-green-800 mb-3">
+                  <i class="fas fa-pills mr-2"></i>
+                  Estrategia Terapéutica
+                </h3>
+                <p class="text-green-700">
+                  No se recomienda cambio de tratamiento inmediato. Lo más adecuado es esperar resultados del test de resistencia y, mientras tanto, implementar una estrategia integral de adherencia desde la consulta de farmacia.
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <div class="bg-orange-50 border-l-4 border-orange-400 p-6 rounded-r-lg">
+                <h3 class="font-semibold text-orange-800 mb-3">
+                  <i class="fas fa-heart mr-2"></i>
+                  Enfoque Farmacéutico
+                </h3>
+                <p class="text-orange-700">
+                  La estrategia debe incluir evaluación personalizada, educación sobre impacto de los blips, desarrollo de herramientas prácticas para recordar la toma de Dovato y coordinación con médico y servicios de apoyo psicosocial.
+                </p>
+              </div>
+
+              <div class="bg-purple-50 border-l-4 border-purple-400 p-6 rounded-r-lg">
+                <h3 class="font-semibold text-purple-800 mb-3">
+                  <i class="fas fa-users mr-2"></i>
+                  Modelo Multidisciplinar
+                </h3>
+                <p class="text-purple-700">
+                  La colaboración entre farmacia, médicos de enfermedades infecciosas y servicios de salud mental es fundamental para un abordaje integral que mejore el control virológico y la calidad de vida del paciente.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-r from-gray-50 to-gray-100 rounded-lg p-8">
+            <h3 class="font-semibold text-xl mb-4 text-center">Resumen de Acciones Prioritarias</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="text-center">
+                <div class="w-12 h-12 bg-blue-500 text-white rounded-full flex items-center justify-center mx-auto mb-3 text-xl font-bold">1</div>
+                <h4 class="font-semibold mb-2">Esperar Resultados</h4>
+                <p class="text-sm text-gray-600">Test de resistencia genotípica para confirmar ausencia de mutaciones</p>
+              </div>
+              <div class="text-center">
+                <div class="w-12 h-12 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto mb-3 text-xl font-bold">2</div>
+                <h4 class="font-semibold mb-2">Intervenir Adherencia</h4>
+                <p class="text-sm text-gray-600">Plan personalizado con estrategias prácticas y seguimiento estrecho</p>
+              </div>
+              <div class="text-center">
+                <div class="w-12 h-12 bg-purple-500 text-white rounded-full flex items-center justify-center mx-auto mb-3 text-xl font-bold">3</div>
+                <h4 class="font-semibold mb-2">Coordinar Equipo</h4>
+                <p class="text-sm text-gray-600">Trabajo conjunto con médico y apoyo psicosocial especializado</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12 text-center">
+            <p class="text-gray-600 italic">
+              Este análisis se basa en la evidencia científica actual y las recomendaciones de sociedades científicas como GeSIDA y SEFH,
+              adaptando las intervenciones a las necesidades específicas del paciente y el contexto clínico presentado.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-8">
+          <div class="text-center">
+            <p class="text-gray-400">
+              Análisis clínico basado en evidencia científica y recomendaciones de sociedades médicas.
+            </p>
+            <p class="text-gray-500 text-sm mt-4">
+              Para consultas y actualizaciones, referirse a las guías clínicas más recientes de GeSIDA y SEFH.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+        // Initialize Mermaid with custom configuration
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#ffffff',
+                primaryTextColor: '#2d3748',
+                primaryBorderColor: '#d4a574',
+                lineColor: '#718096',
+                secondaryColor: '#f8fafc',
+                tertiaryColor: '#fef7f0',
+                background: '#ffffff',
+                mainBkg: '#ffffff',
+                secondBkg: '#f8fafc',
+                tertiaryBkg: '#fef7f0',
+                // Enhanced contrast settings
+                nodeBorder: '#d4a574',
+                clusterBkg: '#f8fafc',
+                clusterBorder: '#e2e8f0',
+                defaultLinkColor: '#718096',
+                titleColor: '#2d3748',
+                edgeLabelBackground: '#ffffff',
+                nodeTextColor: '#2d3748'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis',
+                padding: 20,
+                nodeSpacing: 50,
+                rankSpacing: 80
+            },
+            timeline: {
+                useMaxWidth: true,
+                padding: 20
+            },
+            // Global font settings
+            fontFamily: 'Inter, sans-serif',
+            fontSize: 14
+        });
+
+        // Initialize Mermaid Controls for zoom and pan
+        function initializeMermaidControls() {
+            const containers = document.querySelectorAll('.mermaid-container');
+
+            containers.forEach(container => {
+            const mermaidElement = container.querySelector('.mermaid');
+            let scale = 1;
+            let isDragging = false;
+            let startX, startY, translateX = 0, translateY = 0;
+
+            // 触摸相关状态
+            let isTouch = false;
+            let touchStartTime = 0;
+            let initialDistance = 0;
+            let initialScale = 1;
+            let isPinching = false;
+
+            // Zoom controls
+            const zoomInBtn = container.querySelector('.zoom-in');
+            const zoomOutBtn = container.querySelector('.zoom-out');
+            const resetBtn = container.querySelector('.reset-zoom');
+            const fullscreenBtn = container.querySelector('.fullscreen');
+
+            function updateTransform() {
+                mermaidElement.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+
+                if (scale > 1) {
+                container.classList.add('zoomed');
+                } else {
+                container.classList.remove('zoomed');
+                }
+
+                mermaidElement.style.cursor = isDragging ? 'grabbing' : 'grab';
+            }
+
+            if (zoomInBtn) {
+                zoomInBtn.addEventListener('click', () => {
+                scale = Math.min(scale * 1.25, 4);
+                updateTransform();
+                });
+            }
+
+            if (zoomOutBtn) {
+                zoomOutBtn.addEventListener('click', () => {
+                scale = Math.max(scale / 1.25, 0.3);
+                if (scale <= 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+                updateTransform();
+                });
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                scale = 1;
+                translateX = 0;
+                translateY = 0;
+                updateTransform();
+                });
+            }
+
+            if (fullscreenBtn) {
+                fullscreenBtn.addEventListener('click', () => {
+                if (container.requestFullscreen) {
+                    container.requestFullscreen();
+                } else if (container.webkitRequestFullscreen) {
+                    container.webkitRequestFullscreen();
+                } else if (container.msRequestFullscreen) {
+                    container.msRequestFullscreen();
+                }
+                });
+            }
+
+            // Mouse Events
+            mermaidElement.addEventListener('mousedown', (e) => {
+                if (isTouch) return; // 如果是触摸设备，忽略鼠标事件
+
+                isDragging = true;
+                startX = e.clientX - translateX;
+                startY = e.clientY - translateY;
+                mermaidElement.style.cursor = 'grabbing';
+                updateTransform();
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging && !isTouch) {
+                translateX = e.clientX - startX;
+                translateY = e.clientY - startY;
+                updateTransform();
+                }
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isDragging && !isTouch) {
+                isDragging = false;
+                mermaidElement.style.cursor = 'grab';
+                updateTransform();
+                }
+            });
+
+            document.addEventListener('mouseleave', () => {
+                if (isDragging && !isTouch) {
+                isDragging = false;
+                mermaidElement.style.cursor = 'grab';
+                updateTransform();
+                }
+            });
+
+            // 获取两点之间的距离
+            function getTouchDistance(touch1, touch2) {
+                return Math.hypot(
+                touch2.clientX - touch1.clientX,
+                touch2.clientY - touch1.clientY
+                );
+            }
+
+            // Touch Events - 触摸事件处理
+            mermaidElement.addEventListener('touchstart', (e) => {
+                isTouch = true;
+                touchStartTime = Date.now();
+
+                if (e.touches.length === 1) {
+                // 单指拖动
+                isPinching = false;
+                isDragging = true;
+
+                const touch = e.touches[0];
+                startX = touch.clientX - translateX;
+                startY = touch.clientY - translateY;
+
+                } else if (e.touches.length === 2) {
+                // 双指缩放
+                isPinching = true;
+                isDragging = false;
+
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                initialDistance = getTouchDistance(touch1, touch2);
+                initialScale = scale;
+                }
+
+                e.preventDefault();
+            }, { passive: false });
+
+            mermaidElement.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1 && isDragging && !isPinching) {
+                // 单指拖动
+                const touch = e.touches[0];
+                translateX = touch.clientX - startX;
+                translateY = touch.clientY - startY;
+                updateTransform();
+
+                } else if (e.touches.length === 2 && isPinching) {
+                // 双指缩放
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                const currentDistance = getTouchDistance(touch1, touch2);
+
+                if (initialDistance > 0) {
+                    const newScale = Math.min(Math.max(
+                    initialScale * (currentDistance / initialDistance),
+                    0.3
+                    ), 4);
+                    scale = newScale;
+                    updateTransform();
+                }
+                }
+
+                e.preventDefault();
+            }, { passive: false });
+
+            mermaidElement.addEventListener('touchend', (e) => {
+                // 重置状态
+                if (e.touches.length === 0) {
+                isDragging = false;
+                isPinching = false;
+                initialDistance = 0;
+
+                // 延迟重置isTouch，避免鼠标事件立即触发
+                setTimeout(() => {
+                    isTouch = false;
+                }, 100);
+                } else if (e.touches.length === 1 && isPinching) {
+                // 从双指变为单指，切换为拖动模式
+                isPinching = false;
+                isDragging = true;
+
+                const touch = e.touches[0];
+                startX = touch.clientX - translateX;
+                startY = touch.clientY - translateY;
+                }
+
+                updateTransform();
+            });
+
+            mermaidElement.addEventListener('touchcancel', (e) => {
+                isDragging = false;
+                isPinching = false;
+                initialDistance = 0;
+
+                setTimeout(() => {
+                isTouch = false;
+                }, 100);
+
+                updateTransform();
+            });
+
+            // Enhanced wheel zoom with better center point handling
+            container.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const rect = container.getBoundingClientRect();
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const delta = e.deltaY > 0 ? 0.9 : 1.1;
+                const newScale = Math.min(Math.max(scale * delta, 0.3), 4);
+
+                // Adjust translation to zoom towards center
+                if (newScale !== scale) {
+                const scaleDiff = newScale / scale;
+                translateX = translateX * scaleDiff;
+                translateY = translateY * scaleDiff;
+                scale = newScale;
+
+                if (scale <= 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+
+                updateTransform();
+                }
+            });
+
+            // Initialize display
+            updateTransform();
+            });
+        }
+
+        // Smooth scrolling for TOC links
+        document.querySelectorAll('.toc-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Active TOC link highlighting
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const tocLinks = document.querySelectorAll('.toc-link');
+            
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.offsetHeight;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            tocLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Mobile TOC toggle (for responsive design)
+        const tocToggle = document.createElement('button');
+        tocToggle.innerHTML = '<i class="fas fa-bars"></i>';
+        tocToggle.className = 'fixed top-4 left-4 z-50 bg-white p-2 rounded shadow-lg md:hidden';
+        tocToggle.onclick = () => {
+            const toc = document.querySelector('.toc-fixed');
+            toc.classList.toggle('open');
+        };
+        document.body.appendChild(tocToggle);
+
+        // Close TOC when clicking outside on mobile
+        document.addEventListener('click', function(e) {
+            const toc = document.querySelector('.toc-fixed');
+            if (window.innerWidth <= 1024 && !toc.contains(e.target) && !tocToggle.contains(e.target)) {
+                toc.classList.remove('open');
+            }
+        });
+
+        // Initialize mermaid controls
+        initializeMermaidControls();
+    </script>
+  
+
+</body></html>
